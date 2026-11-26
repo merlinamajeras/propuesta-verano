@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todos a la costa — Verano 2027 · BIG</title>
+<link rel="icon" href="assets/big.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Inter:wght@400;500;600&family=Caveat+Brush&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     DATOS (fuente: Creadores_Verano_2027.csv)
+     · Con fecha en destino → "stays": [{dest, from, to}]
+       (from/to null = fechas a confirmar).
+     · Disponible para viajar → "travel": true, "stays": [] y,
+       si tiene ventana de disponibilidad, "window": {from, to}.
+       Aparece en CABA y la marca lo puede llevar a la costa.
+     · Sin foto → se muestra un avatar con iniciales.
+     Fechas AAAA-MM-DD. "dest" = id de "destinations".
+     ============================================================ -->
+<script id="roster-data" type="application/json">
+{
+  "contactEmail": "",
+  "season": { "start": "2026-12-15", "end": "2027-02-28" },
+  "destinations": [
+    { "id": "brasil",      "name": "Brasil",          "region": "Litoral brasileño",   "color": "#2fb36b", "kind": "coast" },
+    { "id": "sanbernardo", "name": "San Bernardo",    "region": "Partido de la Costa", "color": "#f2a33a", "kind": "coast" },
+    { "id": "pinamar",     "name": "Pinamar",         "region": "Costa Atlántica",     "color": "#e7684f", "kind": "coast" },
+    { "id": "carilo",      "name": "Cariló",          "region": "Costa Atlántica",     "color": "#6f8f3a", "kind": "coast" },
+    { "id": "mdp",         "name": "Mar del Plata",   "region": "Costa Atlántica",     "color": "#3d7be0", "kind": "coast" },
+    { "id": "miramar",     "name": "Miramar",         "region": "Costa Atlántica",     "color": "#9a62d6", "kind": "coast" },
+    { "id": "sur",         "name": "Costa Sur",       "region": "Al sur",              "color": "#1f5f9e", "kind": "coast" },
+    { "id": "costa",       "name": "Toda la Costa",   "region": "Se mueve por la costa", "color": "#d4508a", "kind": "extra", "pos": [86, 488] },
+    { "id": "carlospaz",   "name": "Carlos Paz",      "region": "Postal · Sierras de Córdoba", "color": "#8a6a44", "kind": "postal", "pos": [72, 118] },
+    { "id": "europa",      "name": "Europa",          "region": "Postal · Destino internacional", "color": "#5a5560", "kind": "postal", "pos": [470, 34] }
+  ],
+  "creators": [
+    { "id": "juli", "name": "Juli Savioli", "category": "Humor, actuación y música",
+      "pitch": "La marplatense que juega de local. Actriz, cantante y creadora con más de 11M de seguidores, disponible en su ciudad durante toda la temporada.",
+      "ideal": ["Campañas con idea y puesta en escena", "Consumo masivo", "Entretenimiento"], "availability": "Consultar disponibilidad por rodajes", "datesText": "Toda la temporada",
+      "networks": [{"net":"instagram","label":"2,5M"},{"net":"tiktok","label":"8,9M"},{"net":"youtube","label":"981K"}],
+      "stays": [{"dest":"mdp","from":"2027-01-01","to":"2027-02-28"}] },
+    { "id": "pia", "name": "Pía Scarnato", "category": "Humor familiar y personajes", "photo": "assets/photos/pia_scarnato.webp",
+      "pitch": "El humor familiar más visto del roster llega a Mardel. Personajes como “la mamá”, baile y edición creativa para que el producto sea parte de la escena del verano.",
+      "ideal": ["Consumo masivo", "Bebidas", "Snacks", "Familia"], "availability": "Contenido en destino · activaciones · eventos", "datesText": "Segunda quincena de enero",
+      "networks": [{"net":"instagram","label":"1,1M","url":"https://www.instagram.com/piascarnato/"},{"net":"tiktok","label":"2,1M"},{"net":"youtube","label":"1M"}],
+      "stays": [{"dest":"mdp","from":"2027-01-16","to":"2027-01-31"}] },
+    { "id": "mariano", "name": "Mariano Bondar", "category": "Humor, escritura y teatro",
+      "pitch": "Humor con historia. Escritor, actor y creador que combina el chiste con un mensaje emocional: para marcas que quieren contar algo más que un producto.",
+      "ideal": ["Turismo", "Editoriales", "Bancos", "Causas"], "availability": "Acciones puntuales · puede extender su estadía", "datesText": "Primera quincena de enero",
+      "networks": [{"net":"instagram","label":"802K"},{"net":"tiktok","label":"434K"},{"net":"youtube","label":"2,1M"}],
+      "stays": [{"dest":"mdp","from":"2027-01-01","to":"2027-01-15"}] },
+    { "id": "renata", "name": "Renata Blasevich", "category": "Comedia, storytelling y lifestyle", "photo": "assets/photos/renata_blasevich.webp",
+      "pitch": "Comedia, vínculos y lifestyle desde la playa. Tiene lugar para beauty y para piezas actuadas que van más allá de una recomendación a cámara.",
+      "ideal": ["Beauty", "Cuidado solar", "Moda", "Lifestyle"], "availability": "Contenido en destino · presencias", "datesText": "Segunda quincena de enero",
+      "networks": [{"net":"instagram","label":"324K","url":"https://www.instagram.com/renatablasevich/"},{"net":"tiktok","label":"2,3M"},{"net":"youtube","label":"53K"}],
+      "stays": [{"dest":"mdp","from":"2027-01-16","to":"2027-01-31"}] },
+    { "id": "valentino", "name": "Valentino López", "category": "Moda, sneakers y deporte",
+      "pitch": "Moda, perfumes, sneakers y deporte, de Mardel a Brasil. Host natural en eventos y torneos de básquet: un perfil versátil para activaciones con público.",
+      "ideal": ["Moda", "Fragancias", "Deporte", "Sneakers"], "availability": "Host de eventos · contenido en dos destinos", "datesText": "MdP: 2.ª quincena de enero · Brasil: 31/01 al 11/02",
+      "networks": [{"net":"instagram","label":"161K"},{"net":"tiktok","label":"308K"},{"net":"youtube","label":"8K"}],
+      "stays": [{"dest":"mdp","from":"2027-01-16","to":"2027-01-31"},{"dest":"brasil","from":"2027-01-31","to":"2027-02-11"}] },
+    { "id": "ber", "name": "Ber Scarnato", "category": "Sketches familiares", "photo": "assets/photos/ber_scarnato.webp",
+      "pitch": "Dos destinos, un verano completo. Sketches familiares y la química con su hermana Pía, para contenido que se comparte en familia.",
+      "ideal": ["Turismo", "Consumo masivo", "Familia"], "availability": "Contenido en dos destinos · acciones con Pía", "datesText": "Enero y febrero, entre Mar del Plata y Brasil",
+      "networks": [{"net":"instagram","label":"434K","url":"https://www.instagram.com/berscarnato/"},{"net":"tiktok","label":"740K"}],
+      "stays": [{"dest":"mdp","from":"2027-01-01","to":"2027-02-28"},{"dest":"brasil","from":"2027-01-01","to":"2027-02-28"}] },
+    { "id": "morena", "name": "Morena López", "category": "Música y lifestyle",
+      "pitch": "La voz del verano. Cantante (La Voz Argentina) y creadora lifestyle: ideal para paradores, escenarios y activaciones con música en vivo.",
+      "ideal": ["Bebidas", "Paradores", "Música", "Lifestyle"], "availability": "Shows · eventos · presencias", "datesText": "Enero",
+      "networks": [{"net":"instagram","label":"91K"},{"net":"tiktok","label":"148K"}],
+      "stays": [{"dest":"mdp","from":"2027-01-01","to":"2027-01-31"}] },
+    { "id": "fran", "name": "Fran Tita", "category": "Fútbol, moda y pareja",
+      "pitch": "Fútbol, moda y verano en pareja en Pinamar. Fundador de la marca ANIMAL: una mirada emprendedora que entiende cómo funciona una marca.",
+      "ideal": ["Moda", "Deporte", "Bebidas", "Parejas"], "availability": "Presencias · contenido en destino", "datesText": "Del 10 al 25 de enero",
+      "networks": [{"net":"instagram","label":"767K"},{"net":"tiktok","label":"2,9M"},{"net":"youtube","label":"55K"}],
+      "stays": [{"dest":"pinamar","from":"2027-01-10","to":"2027-01-25"}] },
+    { "id": "willy", "name": "El Capo Willy", "category": "Humor y cultura popular",
+      "pitch": "El jubilado más viral del país veranea en San Bernardo. Picardía, cultura popular y un tono de charla entre amigos que todos comparten.",
+      "ideal": ["Consumo masivo", "Bebidas", "Fútbol", "Cultura popular"], "availability": "Presencias · contenido en destino", "datesText": "Fechas a confirmar",
+      "networks": [{"net":"instagram","label":"1,2M"},{"net":"tiktok","label":"1M"}],
+      "stays": [{"dest":"sanbernardo","from":null,"to":null}] },
+    { "id": "nanu", "name": "Nanu Yael", "category": "",
+      "pitch": "Base en Miramar y lista para moverse por toda la Costa.",
+      "ideal": [], "availability": "Disponible para viajar a la Costa por acciones puntuales", "datesText": "Fechas a confirmar",
+      "networks": [],
+      "stays": [{"dest":"miramar","from":null,"to":null}] },
+    { "id": "keruza", "name": "Keruza", "category": "Humor, actuación y caracterización",
+      "pitch": "Toda la temporada en la Costa. Actuación y caracterización para llevar cualquier escena de playa al absurdo, ideal para personajes de campaña.",
+      "ideal": ["Campañas actuadas", "Consumo masivo", "Mascotas"], "availability": "Contenido en destino · acciones puntuales", "datesText": "Toda la temporada",
+      "networks": [{"net":"instagram","label":"338K"},{"net":"tiktok","label":"316K"}],
+      "stays": [{"dest":"costa","from":"2027-01-01","to":"2027-02-28"}] },
+    { "id": "nachomer", "name": "Nacho Mer", "category": "Entrevistas callejeras", "travel": true, "window": {"from":"2027-01-01","to":"2027-02-05"},
+      "pitch": "La playa es su set. Entrevistas callejeras y desafíos donde el público hace el contenido y el producto dispara la charla.",
+      "ideal": ["Activaciones", "Sampling", "Paradores", "Eventos"], "availability": "Disponible para viajar a la Costa", "datesText": "Enero y primeros días de febrero",
+      "networks": [{"net":"instagram","label":"762K"},{"net":"tiktok","label":"3,1M"},{"net":"youtube","label":"561K"}], "stays": [] },
+    { "id": "feli", "name": "Feli Peschi", "category": "Entrevistas callejeras y humor", "travel": true, "window": {"from":"2027-01-08","to":"2027-02-28"},
+      "pitch": "Entrevistas callejeras con picardía y preguntas de amor. Frescura cordobesa para activaciones donde la gente participa.",
+      "ideal": ["Bebidas", "Apps", "Activaciones", "Eventos"], "availability": "Disponible para viajar a la Costa por acciones puntuales", "datesText": "Desde el 8 de enero",
+      "networks": [{"net":"instagram","label":"296K"},{"net":"tiktok","label":"300K"}], "stays": [] },
+    { "id": "nacheto", "name": "Nacheto", "category": "Sketches y gaming", "travel": true, "window": {"from":"2027-01-16","to":"2027-01-31"},
+      "pitch": "Amigos, familia y gaming llevados al absurdo. El producto entra como parte del conflicto o del remate.",
+      "ideal": ["Gaming", "Tecnología", "Consumo masivo"], "availability": "Disponible para coordinar", "datesText": "Segunda quincena de enero",
+      "networks": [{"net":"instagram","label":"342K"},{"net":"tiktok","label":"1,8M"},{"net":"youtube","label":"4,7M"}], "stays": [] },
+    { "id": "cris", "name": "Cris Pierri", "category": "Humor y personajes", "travel": true, "photo": "assets/photos/cris_pierri.webp",
+      "pitch": "Personajes que conectan al instante. Experiencia en streaming y teatro: un perfil para presencias, escenarios y eventos de temporada.",
+      "ideal": ["Consumo masivo", "Entretenimiento", "Eventos"], "availability": "Disponible para viajar a la Costa por acciones puntuales", "datesText": "A coordinar según la acción",
+      "networks": [{"net":"instagram","label":"935K","url":"https://www.instagram.com/crispierri/"},{"net":"tiktok","label":"3,3M"},{"net":"youtube","label":"1,1M"}], "stays": [] },
+    { "id": "benca", "name": "Benca", "category": "Actuación y baile", "travel": true,
+      "pitch": "Actor, bailarín y creador con paso por Luzu y obra propia en el Maipo. Energía de escenario para activaciones con baile y público.",
+      "ideal": ["Bebidas", "Moda", "Eventos", "Activaciones"], "availability": "Disponible para viajar a la Costa por acciones puntuales", "datesText": "A coordinar según la acción",
+      "networks": [{"net":"instagram","label":"299K"},{"net":"tiktok","label":"701K"}], "stays": [] },
+    { "id": "joselo", "name": "Joselo Márquez", "category": "Humor y personajes populares", "travel": true,
+      "pitch": "Humor federal. Personajes populares como el colectivero o el taxista, ya probados en campañas de grandes marcas como Quilmes.",
+      "ideal": ["Bebidas", "Consumo masivo", "Marcas federales"], "availability": "Disponible para viajar a la Costa por acciones puntuales", "datesText": "A coordinar según la acción",
+      "networks": [{"net":"instagram","label":"300K"},{"net":"tiktok","label":"949K"}], "stays": [] },
+    { "id": "brisa", "name": "Yo Soy Brisa", "category": "Música y lifestyle en pareja", "travel": true,
+      "pitch": "Música, viajes y vida en pareja. Una cantante con un estilo cercano y espontáneo, ideal para shows y planes de verano.",
+      "ideal": ["Música", "Lifestyle", "Parejas", "Turismo"], "availability": "Disponible para viajar a la Costa por acciones puntuales", "datesText": "A coordinar según la acción",
+      "networks": [], "stays": [] },
+    { "id": "tiago", "name": "Tiago Bergallo", "category": "Tenis, fitness y vlogs", "travel": true,
+      "pitch": "Tenis, fitness, moda y vlogs. Un verano activo y orgánico, con entrevistas en su canal de Kick.",
+      "ideal": ["Deporte", "Indumentaria", "Fitness", "Bebidas"], "availability": "Disponible para viajar a la Costa por acciones puntuales", "datesText": "A coordinar según la acción",
+      "networks": [{"net":"instagram","label":"141K"},{"net":"tiktok","label":"616K"}], "stays": [] },
+    { "id": "santi", "name": "Santi Gallo", "category": "Lip sync y humor familiar", "travel": true,
+      "pitch": "Lip sync, humor y dinámica familiar junto a su hermana: contenido liviano y viral para el verano.",
+      "ideal": ["Consumo masivo", "Snacks", "Familia"], "availability": "Disponible para viajar a la Costa por acciones puntuales", "datesText": "A coordinar según la acción",
+      "networks": [{"net":"instagram","label":"250K"},{"net":"tiktok","label":"655K"}], "stays": [] },
+    { "id": "agus", "name": "Agus FC", "category": "", "travel": true,
+      "pitch": "",
+      "ideal": [], "availability": "Disponible para viajar a la Costa por acciones puntuales", "datesText": "A coordinar según la acción",
+      "networks": [], "stays": [] },
+    { "id": "benja", "name": "Benja Calero", "category": "Comedia y sketches", "travel": true,
+      "pitch": "Uno de los creadores de comedia más grandes del país: más de 27M en YouTube y su propio alfajor, DOU. Un universo ya instalado para que la marca juegue adentro de la idea.",
+      "ideal": ["Consumo masivo", "Snacks", "Bebidas", "Lanzamientos"], "availability": "Disponible para viajar a la Costa por acciones puntuales", "datesText": "A coordinar según la acción",
+      "networks": [{"net":"instagram","label":"1,2M"},{"net":"tiktok","label":"6,2M"},{"net":"youtube","label":"27,6M"}], "stays": [] },
+    { "id": "mummyinez", "name": "Mummy & Inez", "category": "Dupla de pareja, humor y cruce cultural", "travel": true,
+      "pitch": "Una pareja y dos miradas: Inez, estadounidense que vive en Argentina, descubre las costumbres locales junto a Mummy. La costa contada desde la sorpresa y el humor.",
+      "ideal": ["Turismo", "Gastronomía", "Experiencias locales", "Lifestyle"], "availability": "Disponible para viajar a la Costa por acciones puntuales", "datesText": "A coordinar según la acción",
+      "networks": [{"net":"instagram","label":"93K + 131K"},{"net":"tiktok","label":"447K + 462K"},{"net":"youtube","label":"4,6K + 4,7K"}], "stays": [] },
+    { "id": "domi", "name": "Domi Faena", "category": "Lifestyle, humor y entretenimiento", "travel": true,
+      "pitch": "De TikTok a Luzu TV. Espontánea, divertida y cercana: lifestyle y entretenimiento con una comunidad que la acompaña en todo.",
+      "ideal": ["Lifestyle", "Beauty", "Moda", "Bebidas"], "availability": "Disponible para viajar a la Costa por acciones puntuales", "datesText": "A coordinar según la acción",
+      "networks": [{"net":"instagram","label":"524K"},{"net":"tiktok","label":"524K"}], "stays": [] },
+    { "id": "dulce", "name": "Dulce Pink", "category": "Maquillaje, recetas y humor", "travel": true,
+      "pitch": "Maquillaje, recetas y sarcasmo con su comunidad, “La Manada”, que se suma a cada proyecto. Más de 1M de views promedio en Instagram.",
+      "ideal": ["Beauty", "Alimentos", "Consumo masivo"], "availability": "Disponible para viajar a la Costa por acciones puntuales", "datesText": "A coordinar según la acción",
+      "networks": [{"net":"instagram","label":"1,1M"},{"net":"tiktok","label":"2,5M"}], "stays": [] },
+    { "id": "bottero", "name": "Matías Bottero", "category": "Humor, cultura pop y entrevistas", "photo": "assets/photos/matias_bottero.jpg",
+      "pitch": "Humor e ironía sobre la tele, el espectáculo y la cultura viral. Creador de La basura semanal y de Entre dos suculentas, las entrevistas de preguntas incómodas.",
+      "ideal": ["Entretenimiento", "Plataformas", "Eventos", "Consumo masivo"], "availability": "Contenido en destino · acciones puntuales", "datesText": "Costa Sur: 25/12 al 4/1 · Brasil: 8 al 13/1",
+      "networks": [{"net":"instagram","label":"617K","url":"https://www.instagram.com/matiasbottero/"},{"net":"tiktok","label":"422K"},{"net":"youtube","label":"1,6M","url":"https://www.youtube.com/@MatiasBottero"}],
+      "stays": [{"dest":"sur","from":"2026-12-25","to":"2027-01-04"},{"dest":"brasil","from":"2027-01-08","to":"2027-01-13"}] },
+    { "id": "hilario", "name": "Hilario José", "category": "Trends, música y desafíos",
+      "pitch": "Todo enero en Brasil. Trends, música y desafíos con una audiencia joven que mira todo: más de 600K de views promedio en TikTok.",
+      "ideal": ["Turismo", "Bebidas", "Música", "Moda"], "availability": "Contenido en destino", "datesText": "Todo enero",
+      "networks": [{"net":"instagram","label":"191K"},{"net":"tiktok","label":"589K"}],
+      "stays": [{"dest":"brasil","from":"2027-01-01","to":"2027-01-31"}] },
+    { "id": "pelao", "name": "Pelao", "category": "Humor y sketches",
+      "pitch": "Las sierras también son verano. Uno de los comediantes con más alcance del roster, en Carlos Paz, la capital del teatro de temporada.",
+      "ideal": ["Consumo masivo", "Bebidas", "Entretenimiento", "Streaming"], "availability": "Presencias · eventos · contenido en destino", "datesText": "Hasta febrero",
+      "networks": [{"net":"instagram","label":"3M"},{"net":"tiktok","label":"5,6M"},{"net":"youtube","label":"100K"}],
+      "stays": [{"dest":"carlospaz","from":"2027-01-01","to":"2027-02-28"}] },
+    { "id": "bruschi", "name": "Pablo Bruschi", "category": "Humor absurdo y doblajes",
+      "pitch": "Los Bruschimichis cruzan el océano. Humor absurdo y códigos bien argentinos con casi 29M de seguidores, desde Europa.",
+      "ideal": ["Turismo", "Aerolíneas", "Tecnología", "Tarjetas"], "availability": "Contenido desde destino internacional", "datesText": "Del 30/12 al 28/01",
+      "networks": [{"net":"instagram","label":"1,7M"},{"net":"tiktok","label":"15,3M"},{"net":"youtube","label":"11,9M"}],
+      "stays": [{"dest":"europa","from":"2026-12-30","to":"2027-01-28"}] }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --paper:#f8f6ee; --paper-2:#efe9d8; --ink:#262328; --muted:#6b6670;
+  --yellow:#ffe638;
+  --display:'Poppins',Arial,sans-serif; --body:'Inter',Arial,sans-serif; --hand:'Caveat Brush','Comic Sans MS',cursive;
+  --pad:clamp(22px,6vw,104px); --ease:cubic-bezier(.25,.8,.25,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html.locked{overflow:hidden}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.045em;line-height:1}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.skip{position:fixed;left:16px;top:12px;z-index:200;background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;transform:translateY(-160%)}
+.skip:focus{transform:none}
+.hand{font-family:var(--hand);font-weight:400;letter-spacing:0}
+.mark{position:relative;white-space:nowrap;z-index:0}
+.mark::after{content:"";position:absolute;left:-.12em;right:-.12em;bottom:.04em;height:.42em;background:var(--yellow);z-index:-1;border-radius:.2em;transform:rotate(-1.2deg)}
+.step{display:inline-flex;align-items:center;gap:12px;font-family:var(--hand);font-size:22px;margin-bottom:18px}
+.step b{display:grid;place-items:center;width:38px;height:38px;border:2px solid currentColor;border-radius:50%;font-family:var(--display);font-size:16px}
+.section{padding:clamp(80px,10vw,150px) var(--pad);position:relative}
+.section h2{font-size:clamp(46px,6.4vw,104px)}
+.lede{max-width:520px;font-size:16px;line-height:1.6;color:var(--muted);margin-top:22px}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+
+/* top bar & índice */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px var(--pad);pointer-events:none;transition:opacity .4s}
+.topbar>*{pointer-events:auto}
+.logo-pill{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.02em;background:var(--ink);color:var(--paper);padding:8px 14px 8px 9px;border-radius:99px;text-decoration:none}
+.logo-pill img{width:20px;height:22px}
+.progress{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;background:#fffffff0;padding:8px 14px;border-radius:99px;box-shadow:0 2px 14px #0000000f}
+.progress i{display:block;width:70px;height:3px;border-radius:9px;background:#26232822;overflow:hidden}
+.progress i span{display:block;height:100%;width:0;background:var(--ink)}
+html.locked .topbar{opacity:0}
+.index-btn{position:fixed;left:var(--pad);bottom:22px;z-index:100;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:99px;font-weight:600;font-size:13px;box-shadow:0 8px 24px #0003;transition:opacity .4s}
+html.locked .index-btn{opacity:0;pointer-events:none}
+.drawer{position:fixed;inset:0;z-index:150;background:#26232866;opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer nav{position:absolute;left:0;top:0;bottom:0;width:min(380px,88vw);background:var(--paper);padding:28px;transform:translateX(-100%);transition:transform .4s var(--ease);display:flex;flex-direction:column;gap:4px}
+.drawer.open nav{transform:none}
+.drawer nav header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-family:var(--display);font-weight:800;font-size:22px}
+.drawer nav a{display:flex;gap:14px;align-items:baseline;padding:12px 4px;border-bottom:1px dashed #26232833;text-decoration:none;font-weight:500}
+.drawer nav a span{font-family:var(--hand);font-size:20px;width:26px}
+.close{width:40px;height:40px;border-radius:50%;background:#2623280f;font-size:22px}
+
+/* 1 · hero */
+.hero{height:100svh;min-height:600px;position:relative;overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center;background:linear-gradient(180deg,#0f4a78 0%,#1d6fa5 45%,#2e8fb8 100%)}
+.hero .waves{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero .waves path{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;opacity:.35;animation:drift 9s ease-in-out infinite alternate}
+.hero .waves path:nth-child(2n){animation-duration:12s;opacity:.22}
+.hero .waves path:nth-child(3n){animation-duration:7s;stroke-width:2.2}
+@keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+.hero .sun{position:absolute;width:46vmax;height:46vmax;border-radius:50%;background:radial-gradient(circle,#fff8d266 0%,#fff8d200 62%);mix-blend-mode:screen;top:-20vmax;right:-14vmax;opacity:0;transition:opacity 1.4s}
+.hero.on .sun{opacity:1}
+.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:30px;padding:0 20px}
+.hero-logo{width:58px;height:66px;margin-bottom:-4px}
+.hero-eyebrow{font-family:var(--display);font-weight:800;letter-spacing:.32em;font-size:12px;opacity:.85}
+.switches{display:flex;flex-direction:column;gap:22px;align-items:center}
+.switch-row{display:flex;flex-direction:column;align-items:center;gap:10px}
+.switch-row span{font-size:15px;font-weight:500;letter-spacing:.02em}
+.toggle{width:170px;height:76px;border-radius:99px;background:#d6d3cd;position:relative;box-shadow:inset 0 2px 8px #0002, 0 10px 30px #0003;transition:background .45s var(--ease)}
+.toggle::after{content:"";position:absolute;top:7px;left:7px;width:62px;height:62px;border-radius:50%;background:#fff;box-shadow:0 4px 12px #0003;transition:transform .5s var(--ease)}
+.toggle[aria-checked="true"]{background:#f0b33c}
+.toggle[aria-checked="true"]::after{transform:translateX(94px)}
+.toggle.office[aria-checked="true"]{background:#9a9790}
+.hero-hint{font-family:var(--hand);font-size:24px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(-5px)}}
+.hero-title{font-size:clamp(54px,9.5vw,150px);line-height:.92;opacity:0;transform:translateY(24px);transition:opacity .8s .25s,transform .8s .25s var(--ease)}
+.hero-title small{display:block;font-family:var(--hand);font-weight:400;letter-spacing:0;font-size:.36em;margin-top:14px;color:var(--yellow)}
+.hero.on .hero-title{opacity:1;transform:none}
+.hero.on .hero-hint{display:none}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:13px;opacity:0;transition:opacity .6s .9s;z-index:2;text-decoration:none}
+.hero.on .scroll-cue{opacity:.9}
+
+/* 2 · binoculares */
+.binos{height:100svh;min-height:620px;position:relative;overflow:hidden;background:#111;cursor:crosshair;touch-action:pan-y;--x:50%;--y:52%;--r:min(34vw,36vh)}
+.beach{position:absolute;inset:0;background:linear-gradient(180deg,#7fbfea 0%,#b8def5 42%,#bfe2f4 46%)}
+.beach .cloud{position:absolute;background:#fff;border-radius:99px;opacity:.85;filter:blur(1px)}
+.beach .sea{position:absolute;left:0;right:0;top:46%;height:22%;background:linear-gradient(180deg,#1b8fc4 0%,#23a6c9 60%,#5cc8d3 100%)}
+.beach .sea::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#fff0 0 40px,#ffffff30 40px 70px,#fff0 70px 140px);mask:linear-gradient(#000,#0000);animation:shimmer 6s linear infinite}
+@keyframes shimmer{to{background-position:280px 0}}
+.beach .foam{position:absolute;left:-5%;right:-5%;top:66%;height:4%;background:#fff;border-radius:50%;opacity:.8;filter:blur(3px);animation:foam 5s ease-in-out infinite alternate}
+@keyframes foam{to{transform:translateY(8px) scaleX(1.03)}}
+.beach .sand{position:absolute;left:0;right:0;bottom:0;top:68%;background:linear-gradient(180deg,#f1e1bc,#e3c995)}
+.beach svg{position:absolute;left:0;bottom:0;width:100%;height:58%}
+.binos .mask{position:absolute;inset:0;pointer-events:none;background:#0b0b0c;
+  -webkit-mask:radial-gradient(circle var(--r) at calc(var(--x) - var(--r)*.82) var(--y),#0000 97%,#000 100%),radial-gradient(circle var(--r) at calc(var(--x) + var(--r)*.82) var(--y),#0000 97%,#000 100%);
+  -webkit-mask-composite:source-in;
+  mask:radial-gradient(circle var(--r) at calc(var(--x) - var(--r)*.82) var(--y),#0000 97%,#000 100%),radial-gradient(circle var(--r) at calc(var(--x) + var(--r)*.82) var(--y),#0000 97%,#000 100%);mask-composite:intersect}
+.binos-copy{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3}
+.stats{display:flex;gap:clamp(24px,5vw,80px);text-align:center;color:#fff;text-shadow:0 2px 18px #0006}
+.stat strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(48px,7.4vw,118px);letter-spacing:-.05em;line-height:1}
+.stat span{font-family:var(--hand);font-size:clamp(22px,2.2vw,32px);color:var(--ink);background:var(--yellow);padding:2px 12px;border-radius:6px;display:inline-block;transform:rotate(-2deg);margin-top:8px;text-shadow:none}
+.binos-label{position:absolute;top:28px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;color:#fff;z-index:4;pointer-events:none}
+.binos-label h2{font-size:clamp(28px,3.4vw,48px)}
+.binos-label p{font-family:var(--hand);font-size:22px;opacity:.85;align-self:center}
+
+/* 3 · mapa */
+.map-sec{background:var(--paper-2);background-image:radial-gradient(#26232812 1px,transparent 1px);background-size:18px 18px}
+.travel-note{display:flex;gap:18px;align-items:center;background:#fff;border-radius:20px;padding:18px 22px;max-width:780px;box-shadow:0 14px 30px -24px #0006;margin:-20px 0 44px;transform:rotate(-.4deg);border-left:6px solid var(--yellow)}
+.travel-note .plane{font-size:30px;line-height:1;flex-shrink:0}
+.travel-note p{font-size:16px;line-height:1.5}
+.travel-note b{font-weight:600}
+.map-wrap{display:grid;grid-template-columns:minmax(300px,1.05fr) minmax(300px,.95fr);gap:clamp(24px,4vw,64px);align-items:start}
+.map-board{position:relative;background:#fbf7ea;border-radius:26px;box-shadow:0 30px 60px -30px #0005, 0 0 0 1px #26232814;padding:22px;overflow:hidden;transform:rotate(-.6deg)}
+.map-board .search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:99px;padding:12px 18px;font-size:14px;color:var(--muted);box-shadow:0 2px 10px #0000000f;margin-bottom:12px}
+.map-board svg{width:100%;height:auto;display:block;overflow:visible}
+.map-board .route{fill:none;stroke:#fff;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+.map-board .route-in{fill:none;stroke:#26232826;stroke-width:2;stroke-dasharray:2 8;stroke-linecap:round}
+.map-board .trip{fill:none;stroke:#262328;stroke-width:2.5;stroke-dasharray:3 7;stroke-linecap:round;opacity:.5}
+.pin{cursor:pointer}
+.pin circle.dot{transition:r .25s var(--ease)}
+.pin text{font-family:var(--display);font-weight:800;font-size:15px;pointer-events:none}
+.pin .lbl{font-family:var(--body);font-weight:600;font-size:13px;fill:var(--ink)}
+.pin .sub{font-family:var(--hand);font-weight:400;font-size:15px;fill:var(--muted)}
+.pin.empty{opacity:.42}
+.pin.active circle.dot{r:22}
+.pin.caba.active .bldg{fill:var(--yellow)}
+.pin.postal .card-ico{fill:#fff;stroke:#262328;stroke-width:2;stroke-dasharray:4 3}
+.pin.postal.active .card-ico{fill:var(--yellow)}
+.pin:focus{outline:none}.pin:focus-visible circle.halo{stroke:var(--ink);stroke-width:3}
+.pin.bump circle.dot{animation:bump .6s var(--ease)}
+@keyframes bump{40%{r:28}}
+.dest-panel{background:#fff;border-radius:22px;padding:28px;box-shadow:0 20px 50px -30px #0004;position:sticky;top:90px;min-height:340px}
+.dest-panel .dp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dest-panel h3{font-size:clamp(34px,3.4vw,52px)}
+.dest-panel .region{font-family:var(--hand);font-size:22px;color:var(--muted)}
+.dest-panel .count{font-family:var(--display);font-weight:800;font-size:13px;background:var(--yellow);border-radius:99px;padding:6px 12px;white-space:nowrap}
+.dest-list{list-style:none;padding:0 4px 4px 0;margin:24px 0 0;display:flex;flex-direction:column;gap:10px;max-height:520px;overflow:auto}
+.dest-list li{display:flex;gap:8px;align-items:stretch}
+.dest-list li>button:first-child{flex:1;display:flex;align-items:center;gap:14px;text-align:left;padding:10px;border-radius:16px;background:var(--paper);transition:background .2s}
+.dest-list li>button:first-child:hover{background:#fff4a8}
+.dest-list img{width:50px;height:50px;border-radius:14px;object-fit:cover;flex-shrink:0}
+.dest-list strong{display:block;font-weight:600}
+.dest-list small{color:var(--muted);font-size:13px}
+.req-tag{display:inline-block;font-size:11px;font-weight:600;background:var(--ink);color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:2px;font-style:normal}
+.send-btn{flex-shrink:0;background:var(--yellow);border-radius:16px;padding:0 14px;font-weight:600;font-size:13px;box-shadow:0 0 0 1.5px var(--ink)}
+.dest-empty{margin-top:24px;padding:22px;border:2px dashed #26232833;border-radius:16px;font-family:var(--hand);font-size:22px;color:var(--muted);text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.legend button{font-size:13px;font-weight:600;padding:8px 13px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px #26232818;display:flex;gap:7px;align-items:center}
+.legend button i{width:9px;height:9px;border-radius:50%}
+.legend button b{font-weight:800;font-family:var(--display);font-size:11px;opacity:.6}
+.legend button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.legend button.empty{opacity:.5}
+
+/* llevalo a la costa */
+.send{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,60px);align-items:start}
+.send h3{font-size:clamp(30px,3.6vw,54px)}
+.send-form{background:#fff;border-radius:24px;padding:clamp(22px,3vw,34px);box-shadow:0 24px 50px -30px #0006;display:flex;flex-direction:column;gap:22px;position:relative}
+.send-form::before{content:"✈";position:absolute;top:-22px;right:26px;width:46px;height:46px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:22px;box-shadow:0 0 0 2px var(--ink);transform:rotate(-12deg)}
+.send-form fieldset{border:0;padding:0;margin:0}
+.send-form legend,.send-form .lbl{font-family:var(--hand);font-size:23px;margin-bottom:10px;padding:0;display:block}
+.radio-chips{display:flex;flex-wrap:wrap;gap:8px}
+.radio-chips label{cursor:pointer;position:relative}
+.radio-chips input{position:absolute;opacity:0;pointer-events:none}
+.radio-chips span{display:flex;align-items:center;gap:8px;padding:5px 13px 5px 5px;border-radius:99px;background:var(--paper);box-shadow:0 0 0 1px #26232826;font-size:14px;font-weight:600;transition:background .2s}
+.radio-chips span img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.radio-chips span i{width:10px;height:10px;border-radius:50%;margin:0 0 0 8px}
+.radio-chips input:checked+span{background:var(--yellow);box-shadow:0 0 0 2px var(--ink)}
+.radio-chips input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.win-note{font-size:13px;color:var(--muted);margin-top:8px;min-height:1em}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dates input{width:100%;font:500 15px var(--body);padding:12px 14px;border-radius:14px;border:0;background:var(--paper);box-shadow:0 0 0 1px #26232826;color:var(--ink)}
+.send-submit{background:var(--ink);color:#fff;font-family:var(--display);font-weight:800;font-size:17px;padding:16px;border-radius:99px;transition:transform .2s}
+.send-submit:hover{transform:translateY(-2px)}
+.form-err{color:#b3261e;font-size:14px;font-weight:600;min-height:1em}
+.my-trips{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.my-trips li{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 10px 24px -20px #0006;animation:pop .4s var(--ease) both}
+.my-trips img{width:42px;height:42px;border-radius:12px;object-fit:cover}
+.my-trips span{flex:1;font-size:14px;line-height:1.35}
+.my-trips b{font-weight:600}
+.my-trips button{width:32px;height:32px;border-radius:50%;background:#2623280f;font-size:18px}
+.trips-empty{font-family:var(--hand);font-size:21px;color:var(--muted);margin-top:18px}
+
+/* calendario */
+.cal{margin-top:clamp(60px,8vw,110px)}
+.cal h3{font-size:clamp(30px,3.6vw,54px)}
+.cal-picker{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:26px 0 22px;background:#fff;border-radius:20px;padding:18px 22px;box-shadow:0 10px 30px -22px #0005}
+.cal-picker label{font-family:var(--hand);font-size:24px}
+.cal-picker input[type=range]{flex:1;min-width:200px;accent-color:var(--ink)}
+.cal-picker output{font-family:var(--display);font-weight:800;font-size:18px;background:var(--yellow);padding:6px 14px;border-radius:12px;min-width:150px;text-align:center}
+.cal-who{width:100%;font-size:15px;line-height:1.6}
+.cal-who b{font-weight:600}
+.cal-who small{color:var(--muted);font-size:14px}
+.timeline{position:relative;background:#fff;border-radius:22px;padding:18px 18px 22px;box-shadow:0 10px 30px -22px #0005;overflow:auto;max-height:720px}
+.tl-inner{min-width:780px;position:relative}
+.tl-months{display:grid;margin-left:180px;border-bottom:1px solid #26232818;padding-bottom:8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);position:sticky;top:-18px;background:#fff;z-index:3;padding-top:4px}
+.tl-group{font-family:var(--hand);font-size:20px;padding:14px 0 4px;color:var(--muted)}
+.tl-row{display:grid;grid-template-columns:180px 1fr;align-items:center;min-height:48px;border-bottom:1px dashed #26232818}
+.tl-row .who{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;text-align:left}
+.tl-row .who img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.tl-track{position:relative}
+.tl-bar{position:absolute;height:26px;border-radius:8px;color:#fff;font-size:11.5px;font-weight:600;display:flex;align-items:center;padding:0 9px;white-space:nowrap;overflow:hidden;box-shadow:inset 0 -3px 0 #0002}
+.tl-bar.req{background-image:repeating-linear-gradient(135deg,#fff0 0 8px,#ffffff33 8px 14px);outline:2px dashed var(--ink);outline-offset:1px}
+.tl-bar.tbd{background:#fff!important;color:var(--ink);box-shadow:none;outline:2px dashed currentColor;outline-offset:-2px}
+.tl-caba{position:absolute;height:26px;border-radius:8px;background:repeating-linear-gradient(135deg,#2623280a 0 8px,#26232814 8px 16px);display:flex;align-items:center;padding:0 10px;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden}
+.tl-now{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);pointer-events:none;z-index:2}
+.tl-grid{position:absolute;top:0;bottom:0;left:180px;right:0;pointer-events:none}
+.tl-grid i{position:absolute;top:0;bottom:0;width:1px;background:#26232810}
+.tl-key{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px;font-weight:500}
+.tl-key span{display:flex;align-items:center;gap:7px}
+.tl-key i{width:22px;height:12px;border-radius:4px;display:inline-block}
+
+/* 4 · carrete */
+.reel-sec{background:linear-gradient(180deg,#bfe3f5 0%,#e9f4f7 55%,var(--paper) 100%);overflow:hidden}
+.reel-wrap{display:grid;grid-template-columns:1fr auto;gap:clamp(30px,6vw,90px);align-items:center}
+.phone{width:min(330px,80vw);aspect-ratio:9/18.5;background:#151417;border-radius:46px;padding:12px;box-shadow:0 40px 80px -30px #0007;transform:rotate(4deg);position:relative}
+.phone::before{content:"";position:absolute;top:22px;left:50%;width:90px;height:24px;border-radius:99px;background:#000;transform:translateX(-50%);z-index:3}
+.screen{width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--paper);position:relative;display:flex;flex-direction:column}
+.screen .main{flex:1;position:relative;overflow:hidden;background:#ccc}
+.screen .main img{width:100%;height:100%;object-fit:cover}
+.screen .main .ov{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 16px;background:linear-gradient(#0000,#000a);color:#fff}
+.screen .main .ov strong{font-family:var(--display);font-size:22px;letter-spacing:-.03em;display:block}
+.screen .main .ov span{font-size:13px;opacity:.9;display:block}
+.screen .bar{display:flex;align-items:center;justify-content:space-between;padding:52px 18px 10px;position:absolute;top:0;left:0;right:0;z-index:2;color:#fff;font-weight:600;font-size:12px;background:linear-gradient(#0007,#0000)}
+.screen .bar img{width:18px;height:20px}
+.thumbs{display:flex;gap:6px;padding:10px;overflow-x:auto;background:#151417;scrollbar-width:none}
+.thumbs button{flex:0 0 54px;height:54px;border-radius:12px;overflow:hidden;opacity:.55;transition:opacity .2s;outline-offset:2px}
+.thumbs button[aria-current="true"]{opacity:1;box-shadow:0 0 0 2px var(--yellow)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.reel-nav{display:flex;gap:10px;margin-top:22px}
+.reel-nav button{width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--ink);font-size:20px}
+
+/* 5 · fichas */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+.filters button{font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px #26232822}
+.filters button b{font-family:var(--display);font-weight:800;margin-left:6px;opacity:.55}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:36px}
+.card{display:grid;grid-template-columns:minmax(160px,.8fr) 1.2fr;background:#fff;border-radius:6px;box-shadow:0 26px 50px -30px #0006, 0 0 0 1px #2623280f;transform:rotate(var(--rot,-1deg));transition:transform .4s var(--ease);position:relative;scroll-margin-top:100px}
+.card:hover{transform:rotate(0) translateY(-4px)}
+.card.flash{animation:flash 1.2s}
+@keyframes flash{30%{box-shadow:0 0 0 6px var(--yellow),0 26px 50px -30px #0006}}
+.card .polaroid{padding:14px 14px 0;display:flex;flex-direction:column}
+.card .polaroid img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:2px;background:#ddd}
+.card .polaroid .name{font-family:var(--hand);font-size:clamp(26px,2.4vw,34px);padding:12px 4px 4px;transform:rotate(-2deg);line-height:1}
+.card .polaroid .cat{font-size:12px;color:var(--muted);padding:6px 4px 16px;line-height:1.4}
+.card .info{padding:20px 22px 20px 18px;display:flex;flex-direction:column;gap:12px;border-left:1px dashed #26232822}
+.status{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;background:#e8f1fb;color:#1f5f9e}
+.status.fixed{background:#fff6b8;color:var(--ink)}
+.pitch{font-size:14px;line-height:1.55}
+.nets{display:flex;gap:16px;flex-wrap:wrap}
+.net{display:flex;align-items:center;gap:7px;text-decoration:none;font-weight:800;font-size:18px;font-family:var(--display);letter-spacing:-.03em}
+.net svg{width:20px;height:20px;flex-shrink:0}
+a.net:hover{text-decoration:underline;text-decoration-thickness:2px}
+.stays{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.stays li{display:flex;gap:10px;align-items:center;font-size:13.5px}
+.stays li i{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.stays li b{font-weight:600}
+.meta{font-size:12.5px;color:var(--muted);line-height:1.5}
+.meta b{color:var(--ink);font-weight:600}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:11.5px;font-weight:600;background:#ffd9c7;padding:4px 10px;border-radius:99px}
+.card .actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:4px}
+.card .actions button{font-weight:600;font-size:13px;padding:10px 16px;border-radius:99px;background:var(--paper);box-shadow:0 0 0 1px #26232822}
+.card .actions button[aria-pressed="true"]{background:var(--yellow);box-shadow:0 0 0 2px var(--ink)}
+.card .actions .send-btn{background:var(--yellow);box-shadow:0 0 0 1.5px var(--ink)}
+
+/* 6/7 · plan */
+.plan-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:start}
+.note{background:#fffdf3;border-radius:6px;padding:30px 30px 34px;box-shadow:0 26px 50px -30px #0006;position:relative;background-image:repeating-linear-gradient(#0000 0 39px,#2263c022 39px 40px);transform:rotate(-.8deg);border:3px solid var(--yellow)}
+.note fieldset{border:0;padding:0;margin:0 0 22px}
+.note legend{font-family:var(--hand);font-size:24px;margin-bottom:6px;padding:0}
+.chk{display:flex;align-items:center;gap:14px;min-height:40px;font-family:var(--hand);font-size:22px;cursor:pointer}
+.chk input{appearance:none;width:24px;height:24px;border:2px solid var(--ink);border-radius:4px;margin:0;display:grid;place-items:center;flex-shrink:0;background:#fff;cursor:pointer}
+.chk input:checked{background:var(--yellow)}
+.chk input:checked::after{content:"✓";font-family:var(--display);font-weight:800;font-size:18px;line-height:1;transform:translate(1px,-2px) rotate(-6deg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{display:flex;align-items:center;gap:7px;padding:4px 11px 4px 4px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px #26232826;font-size:13px;font-weight:600}
+.chips button img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.chips button[aria-pressed="true"]{background:var(--yellow);box-shadow:0 0 0 2px var(--ink)}
+.chat{background:linear-gradient(160deg,#3a2a2f,#1e1a1d);border-radius:30px;padding:30px 24px;position:sticky;top:90px;overflow:hidden}
+.chat::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 0%,#ff6b8a55,#0000 55%),radial-gradient(circle at 0% 100%,#ffb34744,#0000 50%)}
+.chat>*{position:relative}
+.msgs{display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:11px 15px;border-radius:20px;font-size:15px;line-height:1.4;color:var(--ink);animation:pop .35s var(--ease) both}
+.msg.big{background:#fff;align-self:flex-start;border-bottom-left-radius:6px}
+.msg.big b{font-family:var(--display);font-weight:800;margin-right:6px}
+.msg.mk{background:var(--yellow);align-self:flex-end;border-bottom-right-radius:6px}
+.msg.mk b{font-weight:700;margin-right:6px}
+.msg.hint{background:#ffffffcc}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.faces{display:flex;gap:6px;align-self:flex-end;flex-wrap:wrap;justify-content:flex-end;max-width:90%}
+.faces img,.faces span{width:46px;height:46px;border-radius:12px;object-fit:cover;border:2px solid #fff}
+.faces span{display:grid;place-items:center;border:2px dashed #fff8;color:#fff;font-size:20px}
+.confirm{margin-top:24px;width:100%;background:var(--yellow);font-family:var(--display);font-weight:800;font-size:17px;padding:16px;border-radius:99px;transition:transform .2s}
+.confirm:hover{transform:translateY(-2px)}
+.confirm:disabled{opacity:.45;transform:none;cursor:not-allowed}
+
+/* 8 · cierre */
+.end{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;background:linear-gradient(180deg,#f7c58a 0%,#f3a07a 38%,#e98a7c 52%,#5c8fb8 53%,#3f78a6 70%,#e5cf9f 71%,#d9bb84 100%)}
+.end .sunset{position:absolute;left:50%;top:52%;width:26vmin;height:26vmin;border-radius:50%;background:radial-gradient(circle,#fff3b0,#ffd36b 60%,#ffb85000 72%);transform:translate(-50%,-62%)}
+.end .glints{position:absolute;left:0;right:0;top:53%;height:17%;background:repeating-linear-gradient(180deg,#ffe6a400 0 9px,#ffe6a455 9px 11px);mask:radial-gradient(ellipse 22% 100% at 50% 0,#000,#0000)}
+.end-inner{position:relative;z-index:2;background:#fffdf5ee;padding:clamp(30px,5vw,60px) clamp(26px,6vw,80px);border-radius:28px;box-shadow:0 30px 60px -30px #0006;margin:0 20px}
+.end-inner h2{font-size:clamp(48px,7.6vw,120px)}
+.end-inner p{font-size:clamp(18px,1.8vw,24px);margin-top:18px}
+.end-inner p.hand{font-size:clamp(28px,3vw,40px);margin-top:4px}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:28px;background:var(--yellow);font-family:var(--display);font-weight:800;font-size:18px;padding:16px 28px;border-radius:99px;text-decoration:none;box-shadow:0 0 0 2px var(--ink);transition:transform .2s}
+.cta:hover{transform:translateY(-2px) rotate(-1deg)}
+footer{padding:26px var(--pad) 90px;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,calc(100% + 60px));background:var(--ink);color:#fff;padding:14px 20px;border-radius:14px;font-size:14px;z-index:300;transition:transform .4s var(--ease);max-width:90vw}
+.toast.show{transform:translate(-50%,0)}
+.static .hero,.static .binos,.static .end{height:900px;min-height:0}
+
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+[data-reveal].in{opacity:1;transform:none}
+.card[data-reveal].in{transform:rotate(var(--rot,-1deg))}
+
+@media (max-width:860px){
+  .map-wrap,.plan-wrap,.reel-wrap,.send{grid-template-columns:1fr}
+  .dest-panel,.chat{position:static}
+  .card{grid-template-columns:1fr}
+  .card .polaroid img{aspect-ratio:4/3}
+  .card .info{border-left:0;border-top:1px dashed #26232822}
+  .phone{margin:0 auto}
+  .binos{--r:min(38vw,30vh)}
+  .stats{flex-direction:column;gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  [data-reveal]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#mapa">Saltar al mapa</a>
+
+<div class="topbar">
+  <a class="logo-pill" href="#inicio"><img src="assets/big.svg" alt="">BIG <span style="opacity:.6;font-weight:600">· Verano 2027</span></a>
+  <div class="progress" aria-hidden="true"><i><span id="prog-bar"></span></i><span id="prog-num">0%</span></div>
+</div>
+
+<button class="index-btn" id="index-open" aria-expanded="false" aria-controls="drawer">☰ Índice</button>
+<div class="drawer" id="drawer">
+  <nav aria-label="Índice">
+    <header>Índice <button class="close" id="index-close" aria-label="Cerrar índice">×</button></header>
+    <a href="#inicio"><span>1</span>Modo verano</a>
+    <a href="#playa"><span>2</span>Llegamos a la playa</a>
+    <a href="#mapa"><span>3</span>¿A dónde nos vamos?</a>
+    <a href="#llevalo"><span>✈</span>Llevalo a la costa</a>
+    <a href="#calendario"><span>·</span>Calendario</a>
+    <a href="#carrete"><span>4</span>Miren quiénes vinieron</a>
+    <a href="#creadores"><span>5</span>Los creadores</a>
+    <a href="#plan"><span>6</span>¿Qué hacen este verano?</a>
+    <a href="#cierre"><span>8</span>Hagamos algo BIG</a>
+  </nav>
+</div>
+
+<main>
+<section class="hero" id="inicio" aria-label="Activá el modo verano">
+  <svg class="waves" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true" id="waves"></svg>
+  <div class="sun"></div>
+  <div class="hero-inner">
+    <img class="hero-logo" src="assets/big.svg" alt="BIG Agency">
+    <div class="hero-eyebrow">BIG AGENCY</div>
+    <div class="switches">
+      <div class="switch-row"><span id="lbl-office">Oficina</span><button class="toggle office" role="switch" aria-checked="true" aria-labelledby="lbl-office" id="t-office"></button></div>
+      <div class="switch-row"><span id="lbl-summer">Verano</span><button class="toggle" role="switch" aria-checked="false" aria-labelledby="lbl-summer" id="t-summer"></button></div>
+    </div>
+    <p class="hero-hint">↑ activen el modo verano</p>
+    <h1 class="hero-title">Todos a la costa.<small>Verano 2027</small></h1>
+  </div>
+  <a class="scroll-cue" href="#playa">scrolleá ↓</a>
+</section>
+
+<section class="binos" id="playa" aria-label="Los números del verano">
+  <div class="beach" aria-hidden="true">
+    <div class="cloud" style="width:220px;height:46px;top:12%;left:8%"></div>
+    <div class="cloud" style="width:140px;height:32px;top:20%;left:28%"></div>
+    <div class="cloud" style="width:260px;height:54px;top:9%;right:10%"></div>
+    <div class="cloud" style="width:120px;height:28px;top:24%;right:32%"></div>
+    <div class="sea"></div><div class="foam"></div><div class="sand"></div>
+    <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" id="beach-svg"></svg>
+  </div>
+  <div class="mask" aria-hidden="true"></div>
+  <div class="binos-label"><h2>Llegamos a la playa.</h2><p>muevan los binoculares →</p></div>
+  <div class="binos-copy">
+    <div class="stats">
+      <div class="stat"><strong id="s-followers">0</strong><span>seguidores</span></div>
+      <div class="stat"><strong id="s-creators">0</strong><span>creadores</span></div>
+      <div class="stat"><strong id="s-dest">0</strong><span>destinos</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section map-sec" id="mapa">
+  <div class="head-row" data-reveal>
+    <div>
+      <div class="step"><b>3</b>¿a dónde nos vamos?</div>
+      <h2>Mapa del <span class="mark">verano BIG.</span></h2>
+      <p class="lede">Toquen un destino y miren qué creadores van a estar ahí y en qué fechas.</p>
+    </div>
+  </div>
+  <div class="travel-note" data-reveal>
+    <span class="plane" aria-hidden="true">✈</span>
+    <p><b>Todos nuestros creadores están disponibles para viajar.</b> Los que ven en la costa ya tienen fecha confirmada ahí. El resto está en <b>CABA</b>, listo para ir a donde ustedes lo necesiten.</p>
+  </div>
+  <div class="map-wrap">
+    <div data-reveal>
+      <div class="map-board">
+        <div class="search" aria-hidden="true">⌕ <span id="search-txt">Costa Atlántica · Verano 2027</span></div>
+        <svg viewBox="0 0 520 640" id="map-svg" role="group" aria-label="Destinos"></svg>
+      </div>
+      <div class="legend" id="legend" aria-label="Elegí un destino"></div>
+    </div>
+    <aside class="dest-panel" id="dest-panel" aria-live="polite" data-reveal></aside>
+  </div>
+
+  <div class="send" id="llevalo">
+    <div data-reveal>
+      <div class="step"><b>✈</b>llevalo a la costa</div>
+      <h3>¿A dónde lo <span class="mark">llevamos?</span></h3>
+      <p class="lede">Elijan un creador de los que están en CABA, el destino y las fechas. Lo van a ver viajar en el mapa y se suma a su plan.</p>
+      <ul class="my-trips" id="my-trips" aria-live="polite"></ul>
+    </div>
+    <form class="send-form" id="send-form" data-reveal novalidate>
+      <fieldset>
+        <legend>1 · Creador</legend>
+        <div class="radio-chips" id="sf-creators"></div>
+        <p class="win-note" id="sf-win"></p>
+      </fieldset>
+      <fieldset>
+        <legend>2 · Destino</legend>
+        <div class="radio-chips" id="sf-dests"></div>
+      </fieldset>
+      <fieldset>
+        <legend>3 · Fechas</legend>
+        <div class="dates">
+          <div><label class="lbl" for="sf-from" style="font-size:18px">Desde</label><input type="date" id="sf-from" required></div>
+          <div><label class="lbl" for="sf-to" style="font-size:18px">Hasta</label><input type="date" id="sf-to" required></div>
+        </div>
+      </fieldset>
+      <p class="form-err" id="sf-err" role="alert"></p>
+      <button class="send-submit" type="submit">Mandalo a la costa →</button>
+    </form>
+  </div>
+
+  <div class="cal" id="calendario">
+    <div data-reveal>
+      <h3>¿Quién está <span class="mark">cuándo?</span></h3>
+      <p class="lede">Muevan la fecha para ver quién está en cada destino ese día.</p>
+    </div>
+    <div class="cal-picker" data-reveal>
+      <label for="day">Elegí un día</label>
+      <input type="range" id="day" min="0" value="0">
+      <output id="day-out" for="day"></output>
+      <p class="cal-who" id="cal-who" aria-live="polite"></p>
+    </div>
+    <div class="timeline" data-reveal><div class="tl-inner" id="timeline"></div></div>
+    <div class="tl-key" data-reveal>
+      <span><i style="background:#3d7be0"></i>Fecha confirmada</span>
+      <span><i style="background:#fff;outline:2px dashed #262328;outline-offset:-2px"></i>Destino confirmado, fechas a confirmar</span>
+      <span><i style="background:#e7684f;background-image:repeating-linear-gradient(135deg,#fff0 0 4px,#fff5 4px 7px);outline:2px dashed #262328"></i>Pedido de ustedes</span>
+      <span><i style="background:repeating-linear-gradient(135deg,#2623280a 0 4px,#26232822 4px 8px)"></i>En CABA · disponible para viajar</span>
+    </div>
+  </div>
+</section>
+
+<section class="section reel-sec" id="carrete">
+  <div class="reel-wrap">
+    <div data-reveal>
+      <div class="step"><b>4</b>miren quiénes vinieron</div>
+      <h2>El carrete <span class="mark">del verano.</span></h2>
+      <p class="lede">Pasen las fotos y conozcan a todos los creadores que se vienen al verano con BIG.</p>
+      <p class="lede" id="reel-meta" style="color:var(--ink);font-weight:600"></p>
+      <div class="reel-nav"><button type="button" id="reel-prev" aria-label="Anterior">←</button><button type="button" id="reel-next" aria-label="Siguiente">→</button></div>
+      <a href="#creadores" class="cta" style="font-size:15px;padding:12px 20px">Ver todas las fichas →</a>
+    </div>
+    <div class="phone" data-reveal>
+      <div class="screen">
+        <div class="bar"><span>Verano 2027</span><img src="assets/big.svg" alt=""></div>
+        <div class="main"><img id="reel-img" alt=""><div class="ov"><strong id="reel-name"></strong><span id="reel-cat"></span><span id="reel-where"></span></div></div>
+        <div class="thumbs" id="thumbs" role="tablist" aria-label="Creadores"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="creadores">
+  <div class="head-row" data-reveal>
+    <div>
+      <div class="step"><b>5</b>conozcan a los creadores</div>
+      <h2>Las <span class="mark">fichas.</span></h2>
+    </div>
+    <p class="lede" style="max-width:300px">Métricas, destinos y fechas de cada creador. Súmenlo a su plan desde su ficha.</p>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filtrar creadores"></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="section" id="plan">
+  <div class="head-row" data-reveal>
+    <div>
+      <div class="step"><b>6</b>armen su plan de activación</div>
+      <h2>¿Qué hacen <span class="mark">este verano?</span></h2>
+    </div>
+  </div>
+  <div class="plan-wrap">
+    <form class="note" id="plan-form" data-reveal onsubmit="return false">
+      <fieldset>
+        <legend>Activaciones</legend>
+        <div id="acts"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Creadores</legend>
+        <div class="chips" id="chips"></div>
+      </fieldset>
+    </form>
+    <div class="chat" data-reveal>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <button class="confirm" id="confirm" disabled>Confirmar nuestro plan →</button>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="cierre">
+  <div class="sunset" aria-hidden="true"></div><div class="glints" aria-hidden="true"></div>
+  <div class="end-inner" data-reveal>
+    <div class="step" style="justify-content:center;display:flex"><b>8</b>este verano, hagamos algo BIG</div>
+    <h2><span class="mark">Todos a la costa.</span></h2>
+    <p>Nosotros ya tenemos planes.</p>
+    <p class="hand">¿Ustedes?</p>
+    <a class="cta" id="contact" href="#plan">Contactanos →</a>
+  </div>
+</section>
+</main>
+<footer><span>BIG Agency · Todos a la costa · Verano 2027</span><span>Fechas y destinos sujetos a confirmación.</span></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+const DATA = JSON.parse(document.getElementById('roster-data').textContent);
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, html = '') => { const n = document.createElement(tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (html) n.innerHTML = html; return n; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const DAY = 864e5;
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MESL = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fmt = d => `${d.getDate()} ${MES[d.getMonth()]}`;
+const fmtRange = (a, b) => { if (!a || !b) return 'fechas a confirmar'; a = D(a); b = D(b); return a.getMonth() === b.getMonth() ? `${a.getDate()} al ${b.getDate()} ${MES[b.getMonth()]}` : `${fmt(a)} al ${fmt(b)}`; };
+const plural = (n, a, b) => n === 1 ? a : b;
+const parseCount = label => String(label).split('+').reduce((sum, part) => { const m = part.trim().match(/^([\d.,]+)\s*([KM]?)/i); if (!m) return sum; const v = parseFloat(m[1].replace(',', '.')); return sum + v * (m[2].toUpperCase() === 'M' ? 1e6 : m[2].toUpperCase() === 'K' ? 1e3 : 1); }, 0);
+const short = n => n >= 1e6 ? Math.round(n/1e6) + 'M' : n >= 1e3 ? Math.round(n/1e3) + 'K' : String(n);
+const destById = Object.fromEntries(DATA.destinations.map(d => [d.id, d]));
+const creators = DATA.creators;
+const byId = Object.fromEntries(creators.map(c => [c.id, c]));
+const travelers = creators.filter(c => c.travel);
+const S0 = D(DATA.season.start), S1 = D(DATA.season.end), span = Math.round((S1 - S0) / DAY) + 1;
+const ICON = {
+  instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+  youtube:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0033"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>',
+  tiktok:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.2 1.7 3.7 4 4v3c-1.5 0-2.9-.4-4-1.2V15a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3z"/></svg>'
+};
+const NETNAME = {instagram:'IG', youtube:'YT', tiktok:'TikTok'};
+
+/* avatar: foto o iniciales */
+const AV_COLORS = [['#ffe638','#262328'],['#3d7be0','#fff'],['#e7684f','#fff'],['#2fb36b','#fff'],['#9a62d6','#fff'],['#f2a33a','#262328'],['#d4508a','#fff'],['#1f5f9e','#fff']];
+creators.forEach((c, i) => {
+  if (c.photo) { c.img = c.photo; return; }
+  const ini = c.name.replace(/^(El|La)\s+/,'').split(/[\s&]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const [bg, fg] = AV_COLORS[i % AV_COLORS.length];
+  c.img = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="${bg}"/><circle cx="160" cy="40" r="70" fill="#fff" opacity=".18"/><path d="M0 160 Q50 140 100 160 T200 160 V200 H0Z" fill="#fff" opacity=".2"/><text x="100" y="122" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="800" font-size="74" letter-spacing="-4" fill="${fg}">${ini}</text></svg>`);
+});
+
+/* estado: pedidos de viaje (se guardan en este navegador) */
+const LS = 'big-costa-2027-pedidos';
+let requests = [];
+try { requests = JSON.parse(localStorage.getItem(LS) || '[]').filter(r => byId[r.creator] && byId[r.creator].travel && destById[r.dest]); } catch {}
+const saveRequests = () => { try { localStorage.setItem(LS, JSON.stringify(requests)); } catch {} };
+const dkey = s => s.from ? D(s.from).getTime() : Infinity;
+const staysOf = c => [...c.stays, ...requests.filter(r => r.creator === c.id).map(r => ({...r, req:true}))].sort((a, b) => dkey(a) - dkey(b));
+const inCaba = c => c.travel && !staysOf(c).length;
+const cabaList = () => creators.filter(inCaba);
+const creatorsIn = id => creators.filter(c => staysOf(c).some(s => s.dest === id));
+const winOf = c => c.window || { from: DATA.season.start, to: DATA.season.end };
+const picked = new Set();
+let currentDest = null;
+
+/* 1 · hero */
+const hero = $('#inicio'), tSummer = $('#t-summer'), tOffice = $('#t-office');
+document.documentElement.classList.add('locked');
+const waves = $('#waves');
+for (let i = 0; i < 22; i++) {
+  const y = 40 + i * 36, a = 6 + (i % 4) * 3;
+  let d = `M-60 ${y}`;
+  for (let x = -60; x <= 1260; x += 60) d += ` Q ${x + 30} ${y - a} ${x + 60} ${y}`;
+  const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.style.animationDelay = `${-i * .7}s`; waves.appendChild(p);
+}
+const isLocked = () => document.documentElement.classList.contains('locked');
+function setSummer(on) {
+  tSummer.setAttribute('aria-checked', on); tOffice.setAttribute('aria-checked', !on);
+  hero.classList.toggle('on', on);
+  document.documentElement.classList.toggle('locked', !on);
+  if (on) countUp();
+}
+tSummer.onclick = () => setSummer(tSummer.getAttribute('aria-checked') !== 'true');
+tOffice.onclick = () => setSummer(tOffice.getAttribute('aria-checked') === 'true');
+addEventListener('wheel', e => { if (isLocked() && e.deltaY > 0) setSummer(true); }, {passive:true});
+addEventListener('keydown', e => { if (isLocked() && ['ArrowDown','PageDown',' '].includes(e.key) && e.target === document.body) setSummer(true); });
+let touchY = 0;
+addEventListener('touchstart', e => touchY = e.touches[0].clientY, {passive:true});
+addEventListener('touchmove', e => { if (isLocked() && touchY - e.touches[0].clientY > 30) setSummer(true); }, {passive:true});
+
+/* 2 · binoculares */
+const umbrella = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})">
+  <line x1="0" y1="0" x2="4" y2="150" stroke="#8a6a44" stroke-width="5"/>
+  <path d="M-95 6 Q0 -70 95 6 Z" fill="#fff"/>
+  ${[-71,-24,24].map(px => `<path d="M${px} ${-px*px/400 + 4} L${px+24} ${-(px+24)*(px+24)/400 + 4} L0 -42 Z" fill="${c}" opacity=".95"/>`).join('')}
+  <g transform="translate(-60 120)"><path d="M0 30 L18 0 L70 0 L52 30 Z" fill="#fff" stroke="#c9b48a" stroke-width="2"/><path d="M18 0 L22 -26 L74 -26 L70 0" fill="${c}" opacity=".8"/></g></g>`;
+$('#beach-svg').innerHTML = `
+  <g opacity=".9"><path d="M920 40 L920 0 L948 36 Z" fill="#fff"/><path d="M905 42 L960 42 L952 50 L912 50 Z" fill="#fff"/></g>
+  ${umbrella(180, 250, 1, '#2263c0')}${umbrella(560, 230, .9, '#2263c0')}${umbrella(930, 260, 1.1, '#2263c0')}
+  <circle cx="380" cy="400" r="14" fill="#ffe638"/><circle cx="380" cy="400" r="14" fill="none" stroke="#e7684f" stroke-width="3" stroke-dasharray="10 12"/>`;
+const binos = $('#playa');
+binos.addEventListener('pointermove', e => { const r = binos.getBoundingClientRect(); binos.style.setProperty('--x', (e.clientX - r.left) + 'px'); binos.style.setProperty('--y', (e.clientY - r.top) + 'px'); });
+binos.addEventListener('pointerleave', () => { binos.style.setProperty('--x', '50%'); binos.style.setProperty('--y', '52%'); });
+const totalFollowers = creators.reduce((a, c) => a + c.networks.reduce((b, n) => b + parseCount(n.label), 0), 0);
+let counted = false;
+function countUp() {
+  if (counted) return; counted = true;
+  const nd = DATA.destinations.length;
+  const targets = [[$('#s-followers'), totalFollowers, v => '+' + short(v)], [$('#s-creators'), creators.length, String], [$('#s-dest'), nd, String]];
+  const t0 = performance.now();
+  (function tick(t) { const k = Math.min(1, (t - t0) / 1600), e = 1 - Math.pow(1 - k, 3);
+    targets.forEach(([n, v, f]) => n.textContent = f(Math.round(v * e)));
+    if (k < 1) requestAnimationFrame(tick); })(t0);
+}
+
+/* 3 · mapa */
+const svg = $('#map-svg');
+const coast = DATA.destinations.filter(d => d.kind === 'coast');
+const POS = {};
+coast.forEach((d, i) => POS[d.id] = { x: i % 2 ? 340 : 220, y: 60 + i * (520 / (coast.length - 1)), left: i % 2 === 0 });
+DATA.destinations.filter(d => d.pos).forEach(d => POS[d.id] = { x: d.pos[0], y: d.pos[1], off: true });
+const CABA = { x: 74, y: 272 };
+let route = `M ${POS[coast[0].id].x} ${POS[coast[0].id].y}`;
+for (let i = 1; i < coast.length; i++) { const a = POS[coast[i-1].id], b = POS[coast[i].id], my = (a.y + b.y) / 2; route += ` C ${a.x} ${my}, ${b.x} ${my}, ${b.x} ${b.y}`; }
+const tripPath = p => `M ${CABA.x} ${CABA.y} Q ${(CABA.x + p.x) / 2 - 10} ${Math.min(CABA.y, p.y) - 70} ${p.x} ${p.y}`;
+
+function pinSvg(d) {
+  const p = POS[d.id], n = creatorsIn(d.id).length, act = currentDest === d.id ? 'active' : '';
+  const label = `${esc(d.name)}: ${n} ${plural(n,'creador','creadores')}`;
+  if (p.off) {
+    const postal = d.kind === 'postal';
+    return `<g class="pin ${postal ? 'postal' : ''} ${n ? '' : 'empty'} ${act}" data-id="${d.id}" tabindex="0" role="button" aria-label="${label}">
+      <circle class="halo" cx="${p.x}" cy="${p.y}" r="26" fill="none"/>
+      ${postal ? `<rect class="card-ico" x="${p.x - 24}" y="${p.y - 17}" width="48" height="34" rx="4" transform="rotate(-6 ${p.x} ${p.y})"/>` : `<circle cx="${p.x}" cy="${p.y}" r="26" fill="none" stroke="${d.color}" stroke-width="3" stroke-dasharray="5 5"/>`}
+      <circle class="dot" cx="${p.x}" cy="${p.y}" r="${postal ? 13 : 16}" fill="${n ? 'var(--yellow)' : '#fff'}" stroke="#262328" stroke-width="2"/>
+      <text x="${p.x}" y="${p.y + 5}" text-anchor="middle" style="font-size:13px">${n || '·'}</text>
+      <text class="lbl" x="${p.x}" y="${p.y + 42}" text-anchor="middle">${esc(d.name)}</text>
+      <text class="sub" x="${p.x}" y="${p.y + 58}" text-anchor="middle">${postal ? 'postal' : 'toda la temporada'}</text></g>`;
+  }
+  return `<g class="pin ${n ? '' : 'empty'} ${act}" data-id="${d.id}" tabindex="0" role="button" aria-label="${label}">
+    <circle class="halo" cx="${p.x}" cy="${p.y}" r="24" fill="none"/>
+    <circle class="dot" cx="${p.x}" cy="${p.y}" r="18" fill="${n ? 'var(--yellow)' : '#fff'}" stroke="#262328" stroke-width="2"/>
+    <text x="${p.x}" y="${p.y + 5}" text-anchor="middle">${n || '·'}</text>
+    <text class="lbl" x="${p.left ? p.x - 30 : p.x + 30}" y="${p.y + 5}" text-anchor="${p.left ? 'end' : 'start'}">${esc(d.name)}</text></g>`;
+}
+function renderMap() {
+  const nCaba = cabaList().length;
+  const trips = [...new Set(requests.map(r => r.dest))];
+  svg.innerHTML = `
+    <defs><clipPath id="av-clip"><circle r="17"/></clipPath></defs>
+    <path d="M520 0 L420 0 C 380 120 470 200 430 300 C 400 380 470 470 420 560 C 400 600 430 640 430 640 L520 640 Z" fill="#9fd3ea"/>
+    <path d="M420 0 C 380 120 470 200 430 300 C 400 380 470 470 420 560 C 400 600 430 640 430 640" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>
+    <text x="474" y="350" font-family="Caveat Brush" font-size="24" fill="#1d6fa5" transform="rotate(90 474 350)" text-anchor="middle">Mar Argentino</text>
+    <path class="route" d="${route}"/><path class="route-in" d="${route}"/>
+    ${trips.map(id => `<path class="trip" d="${tripPath(POS[id])}"/>`).join('')}
+    <text x="24" y="626" font-family="Caveat Brush" font-size="20" fill="#6b6670">↑ norte</text>
+    ${travelers.length ? `<g class="pin caba ${currentDest === 'caba' ? 'active' : ''}" data-id="caba" tabindex="0" role="button" aria-label="CABA: ${nCaba} ${plural(nCaba,'creador disponible','creadores disponibles')} para viajar">
+      <circle class="halo" cx="${CABA.x}" cy="${CABA.y}" r="40" fill="none"/>
+      <g transform="translate(${CABA.x - 34} ${CABA.y - 40})"><path class="bldg" d="M0 52 V24 H12 V10 H22 V30 H30 V0 H42 V18 H50 V34 H60 V20 H68 V52 Z" fill="#fff" stroke="#262328" stroke-width="2" stroke-linejoin="round"/></g>
+      <circle class="dot" cx="${CABA.x + 34}" cy="${CABA.y - 38}" r="15" fill="${nCaba ? 'var(--yellow)' : '#fff'}" stroke="#262328" stroke-width="2"/>
+      <text x="${CABA.x + 34}" y="${CABA.y - 33}" text-anchor="middle" style="font-size:13px">${nCaba}</text>
+      <text class="lbl" x="${CABA.x}" y="${CABA.y + 32}" text-anchor="middle">CABA</text>
+      <text class="sub" x="${CABA.x}" y="${CABA.y + 50}" text-anchor="middle">listos para viajar</text></g>` : ''}
+    ${DATA.destinations.map(pinSvg).join('')}`;
+}
+function renderLegend() {
+  const items = (travelers.length ? [{id:'caba', name:'CABA', color:'#262328', n: cabaList().length}] : []).concat(DATA.destinations.map(d => ({...d, n: creatorsIn(d.id).length})));
+  $('#legend').innerHTML = items.map(d => `<button type="button" data-id="${d.id}" aria-pressed="${currentDest === d.id}" class="${d.n ? '' : 'empty'}"><i style="background:${d.color}"></i>${esc(d.name)} <b>${d.n}</b></button>`).join('');
+}
+const netLine = c => c.networks.map(n => `${NETNAME[n.net]} ${n.label}`).join(' · ');
+function renderPanel() {
+  const id = currentDest, panel = $('#dest-panel');
+  if (id === 'caba') {
+    const list = cabaList();
+    panel.innerHTML = `<div class="dp-head"><div><h3>CABA</h3><div class="region">listos para viajar a donde quieran</div></div>
+      <span class="count">${list.length} ${plural(list.length,'creador','creadores')}</span></div>
+      ${list.length ? `<ul class="dest-list">${list.map(c => `<li><button type="button" data-goto="${c.id}"><img src="${esc(c.img)}" alt=""><span><strong>${esc(c.name)}</strong><small>${esc(c.window ? 'Disponible ' + fmtRange(c.window.from, c.window.to) : c.category || 'A coordinar')}</small></span></button>
+        <button type="button" class="send-btn" data-send="${c.id}">Llevalo ✈</button></li>`).join('')}</ul>`
+      : `<div class="dest-empty">Ya mandaron a todos a la costa ☀</div>`}`;
+    $('#search-txt').textContent = 'CABA · Base BIG';
+  } else {
+    const d = destById[id], list = creatorsIn(id);
+    panel.innerHTML = `<div class="dp-head"><div><h3>${esc(d.name)}</h3><div class="region">${esc(d.region)}</div></div>
+      <span class="count">${list.length} ${plural(list.length,'creador','creadores')}</span></div>
+      ${list.length ? `<ul class="dest-list">${list.map(c => staysOf(c).filter(s => s.dest === id).map(s => `
+        <li><button type="button" data-goto="${c.id}"><img src="${esc(c.img)}" alt=""><span><strong>${esc(c.name)}${s.req ? '<em class="req-tag">su pedido</em>' : ''}</strong>
+        <small>${s.from ? fmtRange(s.from, s.to) : 'Fechas a confirmar'}${c.category ? ' · ' + esc(c.category) : ''}</small></span></button></li>`).join('')).join('')}</ul>`
+      : `<div class="dest-empty">Todavía no hay creadores confirmados en ${esc(d.name)}.<br>${travelers.length ? 'Pueden llevar uno desde CABA ✈' : '¿Les interesa activar acá? Escríbannos.'}</div>`}`;
+    $('#search-txt').textContent = `${d.name} · ${d.region}`;
+  }
+}
+function selectDest(id) {
+  currentDest = id;
+  svg.querySelectorAll('.pin').forEach(p => p.classList.toggle('active', p.dataset.id === id));
+  $('#legend').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+  renderPanel();
+}
+svg.addEventListener('click', e => { const p = e.target.closest('.pin'); if (p) selectDest(p.dataset.id); });
+svg.addEventListener('keydown', e => { const p = e.target.closest('.pin'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectDest(p.dataset.id); } });
+$('#legend').addEventListener('click', e => { const b = e.target.closest('button'); if (b) selectDest(b.dataset.id); });
+
+/* viaje animado CABA → destino */
+function animateTrip(c, destId) {
+  return new Promise(res => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return res();
+    const path = document.createElementNS(NS, 'path'); path.setAttribute('d', tripPath(POS[destId])); path.setAttribute('class', 'trip'); path.style.opacity = '.9';
+    const g = document.createElementNS(NS, 'g');
+    g.innerHTML = `<circle r="21" fill="#ffe638" stroke="#262328" stroke-width="2"/><image href="${esc(c.img)}" x="-17" y="-17" width="34" height="34" clip-path="url(#av-clip)" preserveAspectRatio="xMidYMid slice"/>`;
+    svg.append(path, g);
+    const len = path.getTotalLength(), t0 = performance.now(), dur = 1900;
+    (function step(t) {
+      const k = Math.min(1, (t - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const pt = path.getPointAtLength(len * e);
+      g.setAttribute('transform', `translate(${pt.x} ${pt.y}) scale(${1 + Math.sin(Math.PI * e) * .35})`);
+      if (k < 1) requestAnimationFrame(step); else setTimeout(() => { g.remove(); path.remove(); res(); }, 250);
+    })(t0);
+  });
+}
+
+/* formulario: llevalo a la costa */
+const sfFrom = $('#sf-from'), sfTo = $('#sf-to');
+function setWindow(c) {
+  const w = c ? winOf(c) : { from: DATA.season.start, to: DATA.season.end };
+  sfFrom.min = sfTo.min = w.from; sfFrom.max = sfTo.max = w.to;
+  $('#sf-win').textContent = c ? (c.window ? `${c.name} está disponible del ${fmtRange(w.from, w.to)}.` : `${c.name}: fechas a coordinar según la acción.`) : '';
+}
+sfFrom.addEventListener('change', () => { if (sfFrom.value) sfTo.min = sfFrom.value; if (sfTo.value && sfTo.value < sfFrom.value) sfTo.value = sfFrom.value; });
+$('#sf-creators').addEventListener('change', e => setWindow(byId[e.target.value]));
+function renderSendForm() {
+  $('#llevalo').hidden = !travelers.length;
+  const prev = (document.querySelector('input[name=sf-c]:checked') || {}).value;
+  $('#sf-creators').innerHTML = travelers.map(c => `<label><input type="radio" name="sf-c" value="${c.id}" ${prev === c.id ? 'checked' : ''}><span><img src="${esc(c.img)}" alt="">${esc(c.name)}${inCaba(c) ? '' : ' ✈'}</span></label>`).join('');
+  if (!$('#sf-dests').children.length) $('#sf-dests').innerHTML = DATA.destinations.map(d => `<label><input type="radio" name="sf-d" value="${d.id}"><span style="padding-left:6px"><i style="background:${d.color}"></i>${esc(d.name)}</span></label>`).join('');
+  $('#my-trips').innerHTML = requests.length ? requests.map(r => { const c = byId[r.creator], d = destById[r.dest];
+    return `<li><img src="${esc(c.img)}" alt=""><span><b>${esc(c.name)}</b> → ${esc(d.name)}<br>${fmtRange(r.from, r.to)}</span><button type="button" data-unreq="${r.id}" aria-label="Quitar pedido de ${esc(c.name)} a ${esc(d.name)}">×</button></li>`; }).join('')
+    : `<li style="background:none;box-shadow:none;padding:0"><span class="trips-empty">Sus pedidos van a aparecer acá.</span></li>`;
+}
+function preselect(id) {
+  const r = document.querySelector(`input[name=sf-c][value="${id}"]`); if (r) { r.checked = true; setWindow(byId[id]); }
+  $('#llevalo').scrollIntoView({behavior:'smooth', block:'start'});
+}
+$('#send-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const cid = (document.querySelector('input[name=sf-c]:checked') || {}).value, d = (document.querySelector('input[name=sf-d]:checked') || {}).value;
+  const from = sfFrom.value, to = sfTo.value, err = $('#sf-err'), c = byId[cid];
+  if (!c) return err.textContent = 'Elijan un creador.';
+  if (!d) return err.textContent = 'Elijan un destino.';
+  if (!from || !to) return err.textContent = 'Completen las fechas.';
+  if (to < from) return err.textContent = 'La fecha "hasta" tiene que ser posterior a "desde".';
+  const w = winOf(c);
+  if (from < w.from || to > w.to) return err.textContent = `${c.name} está disponible del ${fmtRange(w.from, w.to)}.`;
+  const clash = staysOf(c).find(s => s.from && !(to < s.from || from > s.to));
+  if (clash) return err.textContent = `${c.name} ya va a ${destById[clash.dest].name} del ${fmtRange(clash.from, clash.to)}.`;
+  err.textContent = '';
+  requests.push({ id: Date.now().toString(36), creator: cid, dest: d, from, to });
+  saveRequests();
+  picked.add(cid);
+  currentDest = d;
+  $('.map-board').scrollIntoView({behavior:'smooth', block:'center'});
+  await new Promise(r => setTimeout(r, 650));
+  await animateTrip(c, d);
+  renderAll();
+  svg.querySelector(`.pin[data-id="${d}"]`)?.classList.add('bump');
+  sfFrom.value = sfTo.value = '';
+  document.querySelectorAll('input[name=sf-c],input[name=sf-d]').forEach(i => i.checked = false);
+  setWindow(null);
+  toast(`${c.name} se va a ${destById[d].name} ✈`);
+});
+
+/* calendario */
+const pct = d => ((D(d) - S0) / DAY) / span * 100;
+const months = []; for (let d = new Date(S0); d <= S1; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+  const end = new Date(d.getFullYear(), d.getMonth() + 1, 0), a = Math.max(d, S0), b = Math.min(end, S1);
+  months.push({ name: MESL[d.getMonth()], days: Math.round((b - a) / DAY) + 1 }); }
+function tlRow(c) {
+  const st = staysOf(c), lanes = [], W = (a, b) => ({ l: pct(a), w: pct(b) - pct(a) + 100 / span });
+  const bars = st.map(s => {
+    const d = destById[s.dest];
+    if (!s.from) return { cls: 'tl-bar tbd', style: `color:${d.color}`, ...W(DATA.season.start, DATA.season.end), from: DATA.season.start, to: DATA.season.end, title: `${d.name}: fechas a confirmar`, text: `${d.name} · fechas a confirmar` };
+    return { cls: 'tl-bar' + (s.req ? ' req' : ''), style: `background-color:${d.color}`, ...W(s.from, s.to), from: s.from, to: s.to, title: `${d.name}: ${fmtRange(s.from, s.to)}${s.req ? ' (pedido de ustedes)' : ''}`, text: d.name };
+  });
+  if (c.travel && !st.length) { const w = winOf(c); bars.push({ cls: 'tl-caba', style: '', ...W(w.from, w.to), from: w.from, to: w.to, title: 'En CABA · disponible para viajar', text: 'En CABA · disponible para viajar' }); }
+  bars.forEach(b => { let k = lanes.findIndex(end => end < b.from); if (k < 0) { k = lanes.length; lanes.push(''); } lanes[k] = b.to; b.lane = k; });
+  const h = Math.max(1, lanes.length) * 30 + 8;
+  return `<div class="tl-row"><button class="who" type="button" data-goto="${c.id}"><img src="${esc(c.img)}" alt="">${esc(c.name)}</button>
+    <div class="tl-track" style="height:${h}px">${bars.map(b => `<div class="${b.cls}" style="top:${4 + b.lane * 30}px;left:${b.l}%;width:${b.w}%;${b.style}" title="${esc(b.title)}">${esc(b.text)}</div>`).join('')}</div></div>`;
+}
+function renderTimeline() {
+  const fixed = creators.filter(c => !c.travel), trav = creators.filter(c => c.travel);
+  $('#timeline').innerHTML = `<div class="tl-months" style="grid-template-columns:${months.map(m => m.days + 'fr').join(' ')}">${months.map(m => `<span>${m.name}</span>`).join('')}</div>
+    <div class="tl-grid">${months.slice(1).reduce((acc, m, i) => { acc.sum += months[i].days; acc.html += `<i style="left:${acc.sum / span * 100}%"></i>`; return acc; }, {sum:0, html:''}).html}<div class="tl-now" id="tl-now"></div></div>
+    <div class="tl-group">Con fecha en destino</div>${fixed.map(tlRow).join('')}
+    ${trav.length ? `<div class="tl-group">Disponibles para viajar</div>${trav.map(tlRow).join('')}` : ''}`;
+}
+const day = $('#day'); day.max = span - 1;
+day.value = Math.round((D('2027-01-20') - S0) / DAY);
+function updateDay() {
+  const d = new Date(S0.getTime() + day.value * DAY), ds = iso(d);
+  $('#day-out').textContent = `${d.getDate()} de ${MESL[d.getMonth()]}`;
+  const now = $('#tl-now'); if (now) now.style.left = `${(+day.value + .5) / span * 100}%`;
+  const byDest = {}, caba = [];
+  creators.forEach(c => {
+    const here = staysOf(c).filter(s => s.from && ds >= s.from && ds <= s.to);
+    here.forEach(s => (byDest[s.dest] = byDest[s.dest] || []).push(c.name + (s.req ? ' (su pedido)' : '')));
+    if (!here.length && c.travel && !staysOf(c).some(s => s.from && ds >= s.from && ds <= s.to)) { const w = winOf(c); if (ds >= w.from && ds <= w.to) caba.push(c.name); }
+  });
+  const lines = DATA.destinations.filter(x => byDest[x.id]).map(x => `<b>${esc(x.name)}:</b> ${byDest[x.id].map(esc).join(', ')}`);
+  $('#cal-who').innerHTML = (lines.length ? lines.join('<br>') : 'Ese día no hay creadores con fecha confirmada.') +
+    (caba.length ? `<br><small>En CABA, disponibles para viajar: ${caba.map(esc).join(', ')}</small>` : '');
+}
+day.addEventListener('input', updateDay);
+
+/* 4 · carrete */
+let reelIdx = 0;
+const whereText = c => { const s = staysOf(c); return s.length ? [...new Set(s.map(x => destById[x.dest].name))].join(' → ') : 'CABA · disponible para viajar'; };
+function showReel(i) {
+  reelIdx = (i + creators.length) % creators.length; const c = creators[reelIdx];
+  $('#reel-img').src = c.img; $('#reel-img').alt = c.name;
+  $('#reel-name').textContent = c.name;
+  $('#reel-cat').textContent = c.category || '';
+  $('#reel-where').textContent = '📍 ' + whereText(c);
+  $('#thumbs').querySelectorAll('button[data-i]').forEach(b => { const on = +b.dataset.i === reelIdx; b.setAttribute('aria-current', on); if (on) b.scrollIntoView({block:'nearest', inline:'center'}); });
+}
+function renderReel() {
+  $('#thumbs').innerHTML = creators.map((c, i) => `<button type="button" role="tab" data-i="${i}" aria-label="${esc(c.name)}"><img src="${esc(c.img)}" alt=""></button>`).join('');
+  const nc = creators.length - cabaList().length, nb = cabaList().length;
+  $('#reel-meta').textContent = `${nc} con destino` + (nb ? ` · ${nb} en CABA listos para viajar` : '');
+  const y = scrollY; showReel(reelIdx); scrollTo(0, y);
+}
+$('#thumbs').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) showReel(+b.dataset.i); });
+$('#reel-prev').onclick = () => showReel(reelIdx - 1);
+$('#reel-next').onclick = () => showReel(reelIdx + 1);
+
+/* 5 · fichas */
+let cardsRevealed = false, filter = 'all';
+function renderFilters() {
+  const nFix = creators.filter(c => !c.travel).length, nTr = travelers.length;
+  const opts = [['all', 'Todos', creators.length], ['fixed', 'Con fecha en destino', nFix], ['travel', 'Disponibles para viajar', nTr]];
+  $('#filters').innerHTML = opts.map(([k, l, n]) => `<button type="button" data-filter="${k}" aria-pressed="${filter === k}">${l}<b>${n}</b></button>`).join('');
+}
+$('#filters').addEventListener('click', e => { const b = e.target.closest('[data-filter]'); if (!b) return; filter = b.dataset.filter; renderFilters(); renderCards(); });
+function renderCards() {
+  const cards = $('#cards'); cards.innerHTML = '';
+  creators.filter(c => filter === 'all' || (filter === 'travel') === !!c.travel).forEach((c, i) => {
+    const st = staysOf(c);
+    const card = el('article', {class:'card' + (cardsRevealed ? ' in' : ''), id:'c-' + c.id, 'data-reveal':'', style:`--rot:${[-1.1, .9, -.5, 1.2][i % 4]}deg`});
+    card.innerHTML = `
+      <div class="polaroid"><img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy"><div class="name">${esc(c.name)}</div>${c.category ? `<div class="cat">${esc(c.category)}</div>` : ''}</div>
+      <div class="info">
+        <span class="status ${c.travel ? '' : 'fixed'}">${c.travel ? (st.length ? '✈ Viaja a pedido de ustedes' : '📍 En CABA · disponible para viajar') : '☀ ' + esc([...new Set(st.map(s => destById[s.dest].name))].join(' + '))}</span>
+        ${c.pitch ? `<p class="pitch">${esc(c.pitch)}</p>` : ''}
+        ${c.networks.length ? `<div class="nets">${c.networks.map(n => { const inner = `${ICON[n.net] || ''}${esc(n.label)}`; return n.url ? `<a class="net" href="${esc(n.url)}" target="_blank" rel="noopener" aria-label="${NETNAME[n.net]} ${esc(n.label)}">${inner}</a>` : `<span class="net" aria-label="${NETNAME[n.net]} ${esc(n.label)}">${inner}</span>`; }).join('')}</div>` : ''}
+        ${st.length ? `<ul class="stays">${st.map(s => { const d = destById[s.dest]; return `<li><i style="background:${d.color}"></i><span><b>${esc(d.name)}</b> · ${s.from ? fmtRange(s.from, s.to) : 'fechas a confirmar'}</span>${s.req ? '<em class="req-tag">su pedido</em>' : ''}</li>`; }).join('')}</ul>` : ''}
+        <p class="meta"><b>Fechas:</b> ${esc(c.datesText)}<br><b>Formato:</b> ${esc(c.availability)}</p>
+        ${c.ideal.length ? `<div class="tags">${c.ideal.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+        <div class="actions">
+          ${c.travel ? `<button type="button" class="send-btn" data-send="${c.id}">Llevalo a la costa ✈</button>` : ''}
+          <button type="button" data-pick="${c.id}" aria-pressed="${picked.has(c.id)}">${picked.has(c.id) ? '✓ En su plan' : '+ Sumar al plan'}</button>
+        </div>
+      </div>`;
+    cards.appendChild(card);
+    if (!cardsRevealed) io.observe(card);
+  });
+}
+function goToCard(id) {
+  if (filter !== 'all' && (filter === 'travel') !== !!byId[id].travel) { filter = 'all'; renderFilters(); renderCards(); }
+  const c = document.getElementById('c-' + id); if (!c) return; c.classList.add('in'); c.scrollIntoView({behavior:'smooth', block:'center'}); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+}
+
+/* 6/7 · plan */
+const ACTS = ['Contenido en destino (lifestyle / experiencia)', 'Cobertura de evento', 'Campaña con pauta', 'Brand trip', 'Acción en playa / parador', 'Sorteos / dinámicas', 'Colaboración entre creadores'];
+const acts = $('#acts');
+ACTS.forEach((a, i) => acts.appendChild(el('label', {class:'chk'}, `<input type="checkbox" value="${esc(a)}" ${i === 0 ? 'checked' : ''}> ${esc(a)}`)));
+acts.addEventListener('change', renderChat);
+function renderChips() {
+  $('#chips').innerHTML = creators.map(c => `<button type="button" data-pick="${c.id}" aria-pressed="${picked.has(c.id)}"><img src="${esc(c.img)}" alt="">${esc(c.name)}</button>`).join('');
+}
+function togglePick(id) {
+  picked.has(id) ? picked.delete(id) : picked.add(id);
+  document.querySelectorAll(`[data-pick="${id}"]`).forEach(b => { b.setAttribute('aria-pressed', picked.has(id)); if (b.closest('.actions')) b.textContent = picked.has(id) ? '✓ En su plan' : '+ Sumar al plan'; });
+  renderChat();
+}
+const chosenActs = () => [...acts.querySelectorAll('input:checked')].map(i => i.value);
+const staysText = c => { const s = staysOf(c); return s.length ? s.map(x => `${destById[x.dest].name} ${fmtRange(x.from, x.to)}${x.req ? ' [pedido]' : ''}`).join(' / ') : 'en CABA, destino y fechas a definir'; };
+function planText() {
+  const cs = creators.filter(c => picked.has(c.id));
+  return `Hola BIG! Queremos armar un plan para Verano 2027.\n\nCreadores:\n${cs.map(c => `- ${c.name} (${staysText(c)})`).join('\n')}\n\n` +
+    (requests.length ? `Pedidos de viaje:\n${requests.map(r => `- ${byId[r.creator].name} → ${destById[r.dest].name}, ${fmtRange(r.from, r.to)}`).join('\n')}\n\n` : '') +
+    `Activaciones:\n${chosenActs().map(a => '- ' + a).join('\n')}\n\nMarca: \nContacto: `;
+}
+function renderChat() {
+  const cs = creators.filter(c => picked.has(c.id)), as = chosenActs();
+  const dests = [...new Set(cs.flatMap(c => staysOf(c).map(s => destById[s.dest].name)))];
+  let h = `<div class="msg big"><b>BIG</b>¿Nos vamos a la costa?</div><div class="msg mk"><b>Marca</b>Obvio.</div>
+    <div class="msg big"><b>BIG</b>¿Con quiénes vamos?</div>
+    <div class="faces">${cs.slice(0, 12).map(c => `<img src="${esc(c.img)}" alt="${esc(c.name)}" title="${esc(c.name)}">`).join('')}<span aria-hidden="true">${cs.length > 12 ? '+' + (cs.length - 12) : '+'}</span></div>`;
+  if (cs.length) h += `<div class="msg mk">${cs.map(c => esc(c.name)).join(', ')}.</div>
+    <div class="msg big"><b>BIG</b>${dests.length ? `Perfecto: ${esc(dests.join(' + '))}.` : 'Perfecto, los llevamos a donde quieran.'} ¿Qué hacemos?</div>
+    <div class="msg mk">${as.length ? esc(as.join(' · ')) : 'Todavía lo estamos pensando…'}</div>`;
+  else h += `<div class="msg big hint">Elijan creadores acá al lado o desde sus fichas.</div>`;
+  $('#msgs').innerHTML = h;
+  $('#confirm').disabled = !cs.length;
+}
+function toast(t) { const n = $('#toast'); n.textContent = t; n.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => n.classList.remove('show'), 3200); }
+$('#confirm').onclick = async () => {
+  const txt = planText();
+  if (DATA.contactEmail) { location.href = `mailto:${DATA.contactEmail}?subject=${encodeURIComponent('Plan Verano 2027 · Todos a la costa')}&body=${encodeURIComponent(txt)}`; return; }
+  try { await navigator.clipboard.writeText(txt); toast('Plan copiado. Péguenlo en su mensaje a BIG ✓'); }
+  catch {
+    let ta = $('#plan-txt');
+    if (!ta) { ta = el('textarea', {id:'plan-txt', readonly:'', 'aria-label':'Su plan', style:'width:100%;min-height:200px;margin-top:16px;border-radius:16px;border:0;padding:14px;font:14px/1.5 var(--body);color:var(--ink);background:#fff'}); $('#confirm').after(ta); }
+    ta.value = txt; ta.focus(); ta.select(); toast('Seleccionamos su plan: cópienlo y envíenlo a BIG.');
+  }
+};
+if (DATA.contactEmail) $('#contact').href = `mailto:${DATA.contactEmail}?subject=${encodeURIComponent('Todos a la costa · Verano 2027')}`;
+
+/* delegación de clicks */
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-goto]'); if (g) return goToCard(g.dataset.goto);
+  const s = e.target.closest('[data-send]'); if (s) return preselect(s.dataset.send);
+  const p = e.target.closest('[data-pick]'); if (p) return togglePick(p.dataset.pick);
+  const u = e.target.closest('[data-unreq]');
+  if (u) { requests = requests.filter(r => r.id !== u.dataset.unreq); saveRequests(); renderAll(); toast('Pedido quitado.'); }
+});
+
+/* progreso, índice, reveal */
+const bar = $('#prog-bar'), num = $('#prog-num');
+addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - innerHeight, p = h > 0 ? Math.round(scrollY / h * 100) : 0; bar.style.width = p + '%'; num.textContent = p + '%'; }, {passive:true});
+const drawer = $('#drawer'), ib = $('#index-open');
+const setDrawer = o => { drawer.classList.toggle('open', o); ib.setAttribute('aria-expanded', o); if (o) $('#index-close').focus(); };
+ib.onclick = () => setDrawer(true); $('#index-close').onclick = () => setDrawer(false);
+drawer.addEventListener('click', e => { if (e.target === drawer || e.target.closest('a')) setDrawer(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setDrawer(false); });
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => { if (a.getAttribute('href') !== '#inicio') setSummer(true); }));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.classList.contains('card')) cardsRevealed = true; } }), {threshold:.1});
+
+/* render */
+function renderAll() { renderMap(); renderLegend(); renderPanel(); renderSendForm(); renderTimeline(); updateDay(); renderReel(); renderFilters(); renderCards(); renderChips(); renderChat(); }
+currentDest = 'mdp';
+renderAll();
+document.querySelectorAll('[data-reveal]').forEach(n => io.observe(n));
+if (location.hash && location.hash !== '#inicio') setSummer(true);
+if (/[?&]estatico/.test(location.search)) { setSummer(true); document.documentElement.classList.add('static'); cardsRevealed = true; document.querySelectorAll('[data-reveal]').forEach(n => n.classList.add('in')); }
+})();
+</script>
+</body>
+</html>
